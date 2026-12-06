@@ -475,12 +475,12 @@ body { padding-bottom: calc(70px + var(--safe-bottom)); }
 }
 .hero .edi-note { color: rgba(255,255,255,0.72); }
 .post-nominals {
-  margin: -0.55em 0 1.1em;
-  font-size: clamp(1rem, 0.6vw + 0.85rem, 1.25rem);
+  margin: -0.5em 0 1.1em;
+  font-size: clamp(0.85rem, 0.3vw + 0.78rem, 1rem);
   font-weight: 500;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.08em;
 }
-.hero .post-nominals { color: var(--accent-soft); }
+.hero .post-nominals { color: rgba(243, 226, 200, 0.62); }
 .hero .edi-under-name { display: none; }
 @media (min-width: 700px) {
   .hero .edi-note { display: none; }
