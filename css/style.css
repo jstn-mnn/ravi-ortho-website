@@ -363,6 +363,7 @@ button:focus-visible {
   padding-bottom: 0.85em;
 }
 .mobile-nav .contact-block .btn-primary { color: #fff; }
+.mobile-nav .contact-block .edi-note { margin-top: 10px; color: var(--ink-soft); }
 
 body.nav-open { overflow: hidden; }
 
@@ -453,9 +454,23 @@ body { padding-bottom: calc(70px + var(--safe-bottom)); }
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
+  align-items: flex-start;
   gap: 12px;
   margin-top: 1.6em;
 }
+.call-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+.edi-note {
+  margin: 0;
+  font-size: 0.85rem;
+  letter-spacing: 0.02em;
+  text-align: center;
+}
+.hero .edi-note { color: #fff; }
 
 .page-hero .container {
   min-height: 280px;
