@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Dr Ravi Dissanayake — Orthopaedic Surgeon
+   Mr Ravi Dissanayake — Orthopaedic Surgeon
    Shared stylesheet — mobile-first
    ========================================================================== */
 
@@ -317,10 +317,10 @@ button:focus-visible {
 /* Condensed header: swap full name+role for stacked "Orthopaedic / Surgeon",
    and shorten the call pill to "Call" so everything fits without wrapping.
    Deliberately wider than the 900px nav breakpoint below — the full brand
-   name + full desktop nav + full phone number don't all fit until ~960px,
-   so this stays condensed through that gap even though the nav itself has
-   already switched to the inline desktop menu. */
-@media (max-width: 959px) {
+   name + full desktop nav (7 items, incl. Referrers) + full phone number
+   don't all fit until ~1060px, so this stays condensed through that gap
+   even though the nav itself has already switched to the inline desktop menu. */
+@media (max-width: 1079px) {
   .brand-text { display: none; }
   .brand-mobile-role { display: block; }
   .call-text-full { display: none; }
@@ -831,4 +831,121 @@ section { padding: 48px 0; }
   display: flex;
   flex-direction: column;
   gap: 20px;
+}
+
+/* ==========================================================================
+   Referrers page
+   ========================================================================== */
+
+.referral-method { display: flex; flex-direction: column; gap: 6px; }
+.referral-method p { margin: 0; }
+.referral-method.primary { background: var(--accent-soft); border-color: var(--accent); }
+.method-label {
+  font-size: 0.76rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+.method-tag {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 0.2em 0.6em;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  vertical-align: middle;
+}
+.method-value {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--ink);
+  word-break: break-word;
+  font-variant-numeric: tabular-nums;
+}
+.method-value-sm { font-size: 1.1rem; }
+.method-value a { text-decoration: none; }
+.method-value a:hover { color: var(--accent-dark); }
+.method-note { font-size: 0.88rem; color: var(--ink-soft); }
+.copy-btn {
+  align-self: flex-start;
+  margin-top: auto;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  min-height: 40px;
+  padding: 0.4em 1em;
+  border-radius: 999px;
+  border: 2px solid var(--accent);
+  background: var(--surface);
+  color: var(--accent-dark);
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.copy-btn:hover { background: var(--accent); color: #fff; }
+
+.note-panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  padding: 18px 22px;
+  max-width: 80ch;
+}
+.note-panel p { margin: 0; }
+.note-panel a { color: var(--accent-dark); }
+.note-urgent { border-left-color: #a33a2a; background: #fbefea; }
+
+.step-list { list-style: none; margin: 0; padding: 0; counter-reset: step; }
+.step-list > li { counter-increment: step; }
+.step-list > li::before {
+  content: counter(step);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 700;
+  margin-bottom: 1em;
+}
+.step-list p { margin: 0; color: var(--ink-soft); }
+.step-list a { color: var(--accent-dark); }
+
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+.info-table { width: 100%; min-width: 560px; border-collapse: collapse; font-size: 0.95rem; }
+.info-table th,
+.info-table td { text-align: left; vertical-align: top; padding: 14px 18px; border-bottom: 1px solid var(--line); }
+.info-table th { background: var(--ink); color: #fff; font-weight: 700; font-size: 0.85rem; letter-spacing: 0.04em; }
+.info-table tr:last-child td { border-bottom: 0; }
+.table-sub { font-size: 0.85rem; color: var(--ink-soft); }
+
+.faq { display: grid; gap: 12px; max-width: 80ch; }
+.faq details {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 0 22px;
+}
+.faq summary {
+  cursor: pointer;
+  font-weight: 700;
+  padding: 18px 0;
+  min-height: 44px;
+}
+.faq summary:hover { color: var(--accent-dark); }
+.faq details p { margin: 0 0 18px; color: var(--ink-soft); }
+
+@media print {
+  .site-header, .mobile-contact-bar, .copy-btn, .cta-band { display: none; }
+  .hero { color: var(--ink); }
+  .hero-media { display: none; }
+  .hero h1, .hero .lede, .hero .eyebrow { color: var(--ink); }
+  section { padding: 16px 0; }
+  .faq details { break-inside: avoid; }
 }
