@@ -470,7 +470,11 @@ body { padding-bottom: calc(70px + var(--safe-bottom)); }
   letter-spacing: 0.02em;
   text-align: center;
 }
-.hero .edi-note { color: #fff; }
+.hero .edi-note { color: rgba(255,255,255,0.72); }
+@media (max-width: 699px) {
+  .hero .call-stack { align-items: flex-start; }
+  .hero .edi-note { text-align: left; padding-left: 4px; }
+}
 
 .page-hero .container {
   min-height: 280px;
